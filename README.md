@@ -4,7 +4,7 @@ Drop-in replacement for the Google Custom Search JSON API — same `search()` pa
 
 [![CI](https://github.com/lewisdonovan/cse-compat/actions/workflows/ci.yml/badge.svg)](https://github.com/lewisdonovan/cse-compat/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/cse-compat)](https://www.npmjs.com/package/cse-compat) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D20-brightgreen)](package.json)
 
-> Google ended the Custom Search JSON API for existing customers on **1 January 2027** ("Existing Custom Search JSON API customers have until January 1, 2027 to transition to an alternative solution" — [Google Custom Search overview](https://developers.google.com/custom-search/v1/overview)). `cse-compat` keeps your existing code working.
+> Google shuts down the Custom Search JSON API for existing customers on **1 January 2027** ("Existing Custom Search JSON API customers have until January 1, 2027 to transition to an alternative solution" — [Google Custom Search overview](https://developers.google.com/custom-search/v1/overview)). `cse-compat` keeps your existing code working.
 
 ## 30-second quick start
 
