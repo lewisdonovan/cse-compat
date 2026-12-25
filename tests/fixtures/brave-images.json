@@ -1,0 +1,1 @@
+{"query":{"original":"cat"},"images":{"total":42,"results":[{"title":"Cat photo","page_url":"https://example.com/cat","source":"Example","thumbnail":{"src":"https://example.com/thumb.jpg","width":200,"height":150},"properties":{"url":"https://example.com/cat-full.jpg","width":1024,"height":768,"type":"jpg"}}]}}
