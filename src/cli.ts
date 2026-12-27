@@ -7,19 +7,23 @@ function flag(argv: string[], name: string): string | undefined {
   return i >= 0 ? argv[i + 1] : undefined;
 }
 
-import type { BackendConfig } from "./types.js";
+import type { BackendConfig, BackendName } from "./types.js";
 function backendConfigs(argv: string[]): BackendConfig[] {
   const type = flag(argv, "--backend") ?? process.env.CSE_BACKEND;
   if (type)
     return [
       {
-        type: type as "brave" | "searxng" | "tavily",
+        type: type as BackendName,
         apiKey:
           type === "brave"
             ? process.env.BRAVE_API_KEY
-            : type === "tavily"
-              ? process.env.TAVILY_API_KEY
-              : undefined,
+            : type === "serpapi"
+              ? process.env.SERPAPI_API_KEY
+              : type === "hasdata"
+                ? process.env.HASDATA_API_KEY
+                : type === "tavily"
+                  ? process.env.TAVILY_API_KEY
+                  : undefined,
         baseUrl: type === "searxng" ? process.env.SEARXNG_URL : undefined,
       },
     ];
@@ -29,7 +33,7 @@ function buildClient(argv: string[]): CseCompat {
   const backends = backendConfigs(argv);
   if (!backends.length)
     throw new Error(
-      "No backend configured. Set BRAVE_API_KEY, SEARXNG_URL or TAVILY_API_KEY, or pass --backend.",
+      "No backend configured. Set BRAVE_API_KEY, SERPAPI_API_KEY, HASDATA_API_KEY, SEARXNG_URL or TAVILY_API_KEY, or pass --backend.",
     );
   const ttl = Number(
     flag(argv, "--cache-ttl-ms") ?? process.env.CSE_CACHE_TTL_MS ?? 0,
@@ -46,7 +50,7 @@ async function main(): Promise<void> {
     const backends = backendConfigs(argv);
     if (!backends.length)
       throw new Error(
-        "No backend configured. Set BRAVE_API_KEY, SEARXNG_URL or TAVILY_API_KEY.",
+        "No backend configured. Set BRAVE_API_KEY, SERPAPI_API_KEY, HASDATA_API_KEY, SEARXNG_URL or TAVILY_API_KEY.",
       );
     const { url } = await startServer({
       backends,
@@ -61,7 +65,7 @@ async function main(): Promise<void> {
     const q = argv.find((a) => !a.startsWith("--")) ?? flag(argv, "--q");
     if (!q) {
       console.error(
-        "Usage: cse-compat search <query> [--num 10] [--start 1] [--backend brave|searxng|tavily]",
+        "Usage: cse-compat search <query> [--num 10] [--start 1] [--backend brave|serpapi|hasdata|searxng|tavily]",
       );
       process.exit(2);
     }

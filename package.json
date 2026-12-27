@@ -1,7 +1,7 @@
 {
   "name": "cse-compat",
   "version": "0.0.0-development",
-  "description": "Drop-in replacement for the Google Custom Search JSON API (customsearch/v1), backed by Brave Search, SearXNG and Tavily",
+  "description": "Drop-in replacement for the Google Custom Search JSON API (customsearch/v1), backed by Brave Search, SerpApi, HasData, SearXNG and Tavily",
   "type": "module",
   "license": "MIT",
   "author": "Lewis Donovan",
@@ -20,6 +20,8 @@
     "web-search",
     "search-api",
     "brave-search",
+    "serpapi",
+    "hasdata",
     "searxng",
     "tavily",
     "drop-in-replacement",

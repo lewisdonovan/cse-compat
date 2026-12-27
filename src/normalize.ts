@@ -54,6 +54,23 @@ export function parseDateRestrict(
   return { kind: "range", count, from: iso(from), to: iso(to) };
 }
 
+export function toGoogleTbs(dateRestrict?: string): string | undefined {
+  const dr = parseDateRestrict(dateRestrict);
+  if (!dr) return undefined;
+  if (dr.kind === "day") return "qdr:d";
+  if (dr.kind === "week") return "qdr:w";
+  if (dr.kind === "month") return "qdr:m";
+  if (dr.kind === "year") return "qdr:y";
+  if (dr.from && dr.to) {
+    const fmt = (iso: string) => {
+      const [y, m, d] = iso.split("-");
+      return `${Number(m)}/${Number(d)}/${y}`;
+    };
+    return `cdr:1,cd_min:${fmt(dr.from)},cd_max:${fmt(dr.to)}`;
+  }
+  return undefined;
+}
+
 export function buildQueries(
   params: SearchParams,
   hasMore: boolean,

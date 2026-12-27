@@ -1,0 +1,33 @@
+{
+  "search_metadata": {
+    "id": "serpapi-test-1",
+    "status": "Success"
+  },
+  "search_information": {
+    "total_results": 456789,
+    "time_taken_displayed": 0.42
+  },
+  "organic_results": [
+    {
+      "position": 1,
+      "title": "Node.js",
+      "link": "https://nodejs.org/",
+      "displayed_link": "https://nodejs.org",
+      "snippet": "Node.js JavaScript runtime"
+    },
+    {
+      "position": 2,
+      "title": "Node.js Docs",
+      "link": "https://nodejs.org/en/docs",
+      "displayed_link": "https://nodejs.org › en › docs",
+      "snippet": "Official Node.js API documentation"
+    },
+    {
+      "position": 3,
+      "title": "Extra result",
+      "link": "https://example.com/extra",
+      "displayed_link": "https://example.com",
+      "snippet": "Should be sliced when num=2"
+    }
+  ]
+}
