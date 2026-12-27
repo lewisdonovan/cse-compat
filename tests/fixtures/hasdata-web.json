@@ -1,0 +1,33 @@
+{
+  "requestMetadata": {
+    "id": "hasdata-test-1",
+    "status": "ok"
+  },
+  "searchInformation": {
+    "totalResults": "987654",
+    "timeTaken": 0.35
+  },
+  "organicResults": [
+    {
+      "position": 1,
+      "title": "Node.js",
+      "link": "https://nodejs.org/",
+      "displayedLink": "https://nodejs.org",
+      "snippet": "Node.js JavaScript runtime"
+    },
+    {
+      "position": 2,
+      "title": "Node.js Docs",
+      "link": "https://nodejs.org/en/docs",
+      "displayedLink": "https://nodejs.org › en › docs",
+      "snippet": "Official Node.js API documentation"
+    },
+    {
+      "position": 3,
+      "title": "Extra result",
+      "link": "https://example.com/extra",
+      "displayedLink": "https://example.com",
+      "snippet": "Should be sliced when num=2"
+    }
+  ]
+}

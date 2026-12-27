@@ -43,7 +43,7 @@ export class CseCompat {
     const backends = configFromEnv(env);
     if (!backends.length)
       throw new Error(
-        "No backends configured. Set BRAVE_API_KEY, SEARXNG_URL or TAVILY_API_KEY.",
+        "No backends configured. Set BRAVE_API_KEY, SERPAPI_API_KEY, HASDATA_API_KEY, SEARXNG_URL or TAVILY_API_KEY.",
       );
     return new CseCompat({ backends, fetch: fetchFn });
   }

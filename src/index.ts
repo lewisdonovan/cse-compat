@@ -6,6 +6,8 @@ export {
   createBackends,
   configFromEnv,
   BraveBackend,
+  HasDataBackend,
   SearxngBackend,
+  SerpApiBackend,
   TavilyBackend,
 } from "./backends/index.js";

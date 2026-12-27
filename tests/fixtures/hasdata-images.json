@@ -1,0 +1,28 @@
+{
+  "searchParameters": {
+    "q": "cat",
+    "deviceType": "desktop"
+  },
+  "imagesResults": [
+    {
+      "position": 1,
+      "title": "Cat photo",
+      "source": "example.com",
+      "link": "https://example.com/cat-page",
+      "thumbnail": "https://example.com/cat-thumb.jpg",
+      "original": "https://example.com/cat-full.jpg",
+      "originalWidth": 1200,
+      "originalHeight": 800
+    },
+    {
+      "position": 2,
+      "title": "Second cat photo",
+      "source": "example.org",
+      "link": "https://example.org/cat-2",
+      "thumbnail": "https://example.org/cat-2-thumb.jpg",
+      "original": "https://example.org/cat-2-full.jpg",
+      "originalWidth": 800,
+      "originalHeight": 600
+    }
+  ]
+}

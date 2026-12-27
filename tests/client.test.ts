@@ -6,6 +6,7 @@ import {
   parseDateRestrict,
   normalizeParams,
   displayLink,
+  toGoogleTbs,
 } from "../src/normalize.js";
 
 describe("CseCompat", () => {
@@ -65,15 +66,32 @@ describe("CseCompat", () => {
   });
   it("fromEnv builds from env and rejects empty env", () => {
     expect(
-      configFromEnv({ BRAVE_API_KEY: "k", SEARXNG_URL: "https://s" }),
-    ).toHaveLength(2);
+      configFromEnv({
+        BRAVE_API_KEY: "k",
+        SERPAPI_API_KEY: "s",
+        HASDATA_API_KEY: "h",
+        SEARXNG_URL: "https://s",
+      }),
+    ).toHaveLength(4);
     expect(() => CseCompat.fromEnv({})).toThrow("No backends");
     expect(createBackend({ type: "brave", apiKey: "k" }).name).toBe("brave");
+    expect(createBackend({ type: "serpapi", apiKey: "k" }).name).toBe(
+      "serpapi",
+    );
+    expect(createBackend({ type: "hasdata", apiKey: "k" }).name).toBe(
+      "hasdata",
+    );
   });
   it("helpers", () => {
     expect(displayLink("https://www.example.com/a")).toBe("example.com");
     expect(parseDateRestrict("d1")?.kind).toBe("day");
     expect(parseDateRestrict("d30")?.kind).toBe("range");
     expect(parseDateRestrict("bogus")).toBeUndefined();
+    expect(toGoogleTbs("d1")).toBe("qdr:d");
+    expect(toGoogleTbs("d7")).toBe("qdr:w");
+    expect(toGoogleTbs("m1")).toBe("qdr:m");
+    expect(toGoogleTbs("y1")).toBe("qdr:y");
+    expect(toGoogleTbs("d30")).toMatch(/^cdr:1,cd_min:\d+\/\d+\/\d{4},cd_max:\d+\/\d+\/\d{4}$/);
+    expect(toGoogleTbs("bogus")).toBeUndefined();
   });
 });

@@ -1,0 +1,28 @@
+{
+  "search_metadata": {
+    "id": "serpapi-img-1",
+    "status": "Success"
+  },
+  "images_results": [
+    {
+      "position": 1,
+      "title": "Cat photo",
+      "source": "example.com",
+      "link": "https://example.com/cat-page",
+      "thumbnail": "https://example.com/cat-thumb.jpg",
+      "original": "https://example.com/cat-full.jpg",
+      "original_width": 1200,
+      "original_height": 800
+    },
+    {
+      "position": 2,
+      "title": "Second cat photo",
+      "source": "example.org",
+      "link": "https://example.org/cat-2",
+      "thumbnail": "https://example.org/cat-2-thumb.jpg",
+      "original": "https://example.org/cat-2-full.jpg",
+      "original_width": 800,
+      "original_height": 600
+    }
+  ]
+}

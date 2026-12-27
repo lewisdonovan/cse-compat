@@ -93,7 +93,7 @@ export interface CustomSearchResponse {
   items?: SearchItem[];
 }
 
-export type BackendName = "brave" | "searxng" | "tavily";
+export type BackendName = "brave" | "searxng" | "tavily" | "serpapi" | "hasdata";
 
 export interface BackendConfig {
   type: BackendName;
