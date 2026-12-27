@@ -37,6 +37,8 @@ BRAVE_API_KEY=... docker run -p 3000:3000 cse-compat
 
 ## Migration guide
 
+For the full migration guide — including what changes on 1 January 2027, provider-by-provider setup (Brave, SerpApi, HasData, SearXNG, Tavily), full field mapping, and known gaps — see [docs/MIGRATION.md](docs/MIGRATION.md).
+
 ### From `@googleapis/customsearch`
 
 Before:
